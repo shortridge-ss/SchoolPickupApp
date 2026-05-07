@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.BookRidePage"
+             Title="Book a Ride"
+             BackgroundColor="#f8f9fa">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <Label Text="Book a New Ride"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#333"/>
+            
+            <Label Text="Select Child" FontSize="16" FontAttributes="Bold"/>
+            <Picker x:Name="ChildPicker" 
+                    Title="Select a child"
+                    BackgroundColor="White"
+                    HeightRequest="50"/>
+            
+            <Label Text="Pickup Date and Time" FontSize="16" FontAttributes="Bold"/>
+            <DatePicker x:Name="PickupDatePicker" 
+                       MinimumDate="2024-01-01"
+                       BackgroundColor="White" 
+                       HeightRequest="50"/>
+            <TimePicker x:Name="PickupTimePicker" 
+                       Time="15:00:00"
+                       BackgroundColor="White" 
+                       HeightRequest="50"/>
+            
+            <Label Text="Pickup Location" FontSize="16" FontAttributes="Bold"/>
+            <Entry x:Name="PickupLocationEntry" 
+                   Placeholder="Enter pickup address" 
+                   BackgroundColor="White"
+                   HeightRequest="50"/>
+            
+            <Label Text="Dropoff Location" FontSize="16" FontAttributes="Bold"/>
+            <Entry x:Name="DropoffLocationEntry" 
+                   Placeholder="Enter dropoff address" 
+                   BackgroundColor="White"
+                   HeightRequest="50"/>
+            
+            <Label Text="Special Instructions (Optional)" FontSize="16" FontAttributes="Bold"/>
+            <Editor x:Name="InstructionsEditor" 
+                    Placeholder="Any special instructions..."
+                    BackgroundColor="White"
+                    HeightRequest="80"/>
+            
+            <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                <Label Text="Estimated Fare:" FontSize="18" FontAttributes="Bold" VerticalOptions="Center"/>
+                <Label x:Name="FareLabel" Text="$0.00" FontSize="24" FontAttributes="Bold" TextColor="#48bb78" Grid.Column="1"/>
+            </Grid>
+            
+            <Button Text="Request Pickup"
+                    BackgroundColor="#667eea"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="55"
+                    Clicked="OnBookRideClicked"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.RideHistoryPage"
+             Title="Ride History"
+             BackgroundColor="#f8f9fa">
+    
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+        <CollectionView x:Name="HistoryView" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="10" BackgroundColor="White" Padding="15" Margin="0,5" HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding ChildName}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding PickupTime, StringFormat='{0:MMM dd, yyyy hh:mm tt}'}" FontSize="12" TextColor="Gray"/>
+                                <Label Text="{Binding PickupLocation} to {Binding DropoffLocation}" FontSize="12" TextColor="Gray" MaxLines="1"/>
+                                <Label Text="{Binding Fare, StringFormat='${0:F2}'}" FontSize="14" FontAttributes="Bold" TextColor="#48bb78"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Status}" FontSize="14" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Completed">
+                                        <Setter Property="TextColor" Value="#48bb78"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Cancelled">
+                                        <Setter Property="TextColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="50">
+                    <Label Text="No ride history" FontSize="14" TextColor="Gray" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

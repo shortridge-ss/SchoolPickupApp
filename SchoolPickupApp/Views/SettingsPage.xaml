@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.SettingsPage"
+             Title="Settings"
+             BackgroundColor="#f8f9fa">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            
+            <Label Text="Settings" FontSize="28" FontAttributes="Bold" TextColor="#333"/>
+            
+            <Frame BackgroundColor="White" CornerRadius="10" Padding="15">
+                <VerticalStackLayout Spacing="15">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Push Notifications" FontSize="14"/>
+                        <Switch x:Name="PushNotificationsSwitch" IsToggled="True"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Email Notifications" FontSize="14"/>
+                        <Switch x:Name="EmailNotificationsSwitch" IsToggled="True"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <Button Text="Save Settings" BackgroundColor="#48bb78" TextColor="White" 
+                    CornerRadius="10" HeightRequest="50" Clicked="OnSaveClicked"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

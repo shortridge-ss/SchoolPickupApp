@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.RegisterPage"
+             Title="Register"
+             BackgroundColor="White">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="30" VerticalOptions="Center">
+            
+            <Label Text="Create Account"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#667eea"/>
+            
+            <Entry x:Name="FullNameEntry"
+                   Placeholder="Full Name"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Entry x:Name="EmailEntry"
+                   Placeholder="Email Address"
+                   Keyboard="Email"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Entry x:Name="PhoneEntry"
+                   Placeholder="Phone Number"
+                   Keyboard="Telephone"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Password"
+                   IsPassword="True"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Entry x:Name="ConfirmPasswordEntry"
+                   Placeholder="Confirm Password"
+                   IsPassword="True"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Button Text="Register"
+                    BackgroundColor="#48bb78"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnRegisterClicked"/>
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Already have an account?" TextColor="Gray"/>
+                <Label Text="Login" 
+                       TextColor="#667eea"
+                       FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

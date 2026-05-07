@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+    
+    <Grid RowDefinitions="Auto,Auto,Auto">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Logo Section -->
+        <VerticalStackLayout Grid.Row="0" 
+                             Spacing="10" 
+                             HorizontalOptions="Center" 
+                             VerticalOptions="Center">
+            <Frame HeightRequest="120" WidthRequest="120" 
+                   BackgroundColor="#667eea" 
+                   CornerRadius="60"
+                   Padding="0"
+                   HorizontalOptions="Center">
+                <Label Text="SP" FontSize="40" TextColor="White" FontAttributes="Bold" 
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+            <Label Text="School Pickup" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   TextColor="#667eea"
+                   HorizontalOptions="Center"/>
+            <Label Text="Safe rides for your children"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+        
+        <!-- Login Form -->
+        <VerticalStackLayout Grid.Row="1" Spacing="15" Padding="30">
+            <Entry x:Name="EmailEntry"
+                   Placeholder="Email Address"
+                   Keyboard="Email"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Password"
+                   IsPassword="True"
+                   FontSize="16"
+                   HeightRequest="50"
+                   BackgroundColor="#f0f0f0"/>
+            
+            <Button Text="Login"
+                    BackgroundColor="#667eea"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnLoginClicked"/>
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Don't have an account?" TextColor="Gray"/>
+                <Label Text="Register" 
+                       TextColor="#667eea"
+                       FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegisterTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

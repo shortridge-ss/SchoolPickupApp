@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SchoolPickupApp.Views"
+       x:Class="SchoolPickupApp.AppShell"
+       FlyoutBehavior="Flyout">
+    
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#667eea" HeightRequest="150" Padding="20">
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="School Pickup" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+                <Label x:Name="UserEmailLabel" Text="" FontSize="12" TextColor="White" Opacity="0.8"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+    
+    <ShellItem Title="Dashboard" Route="dashboard">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Book a Ride" Route="bookride">
+        <ShellContent ContentTemplate="{DataTemplate views:BookRidePage}" />
+    </ShellItem>
+    
+    <ShellItem Title="My Children" Route="children">
+        <ShellContent ContentTemplate="{DataTemplate views:ChildrenPage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Ride History" Route="history">
+        <ShellContent ContentTemplate="{DataTemplate views:RideHistoryPage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Track Ride" Route="track">
+        <ShellContent ContentTemplate="{DataTemplate views:TrackRidePage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Settings" Route="settings">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Profile" Route="profile">
+        <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Help" Route="help">
+        <ShellContent ContentTemplate="{DataTemplate views:HelpPage}" />
+    </ShellItem>
+    
+    <ShellItem Title="Logout" Route="logout">
+        <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+    </ShellItem>
+
+</Shell>

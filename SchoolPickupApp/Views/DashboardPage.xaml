@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.DashboardPage"
+             Title="Dashboard"
+             BackgroundColor="#f8f9fa">
+    
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="15" Padding="15">
+                
+                <!-- Welcome Header -->
+                <Frame CornerRadius="15" 
+                       BackgroundColor="#667eea" 
+                       Padding="20">
+                    <VerticalStackLayout>
+                        <Label Text="Welcome back!"
+                               FontSize="14"
+                               TextColor="White"
+                               Opacity="0.9"/>
+                        <Label x:Name="UserNameLabel"
+                               Text="User"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                    </VerticalStackLayout>
+                </Frame>
+                
+                <!-- Quick Stats -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Frame CornerRadius="10" BackgroundColor="White" Padding="10">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Rides" FontSize="12" HorizontalOptions="Center"/>
+                            <Label x:Name="TotalRidesLabel" Text="0" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Total Rides" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" CornerRadius="10" BackgroundColor="White" Padding="10">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Kids" FontSize="12" HorizontalOptions="Center"/>
+                            <Label x:Name="ChildrenCountLabel" Text="0" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Children" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="2" CornerRadius="10" BackgroundColor="White" Padding="10">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Pending" FontSize="12" HorizontalOptions="Center"/>
+                            <Label x:Name="PendingRidesLabel" Text="0" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Pending" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+                
+                <!-- Upcoming Trips -->
+                <Label Text="Upcoming Trips"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       Margin="0,10,0,5"/>
+                
+                <CollectionView x:Name="UpcomingTripsView"
+                                HeightRequest="250"
+                                SelectionMode="Single"
+                                SelectionChanged="OnTripSelected">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="10" 
+                                   BackgroundColor="White" 
+                                   Padding="12"
+                                   Margin="0,5">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5">
+                                        <BoxView.Triggers>
+                                            <DataTrigger TargetType="BoxView" Binding="{Binding Status}" Value="Pending">
+                                                <Setter Property="Color" Value="#ed8936"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="BoxView" Binding="{Binding Status}" Value="Confirmed">
+                                                <Setter Property="Color" Value="#48bb78"/>
+                                            </DataTrigger>
+                                        </BoxView.Triggers>
+                                    </BoxView>
+                                    
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="{Binding ChildName}" FontSize="16" FontAttributes="Bold"/>
+                                        <Label Text="{Binding PickupTime, StringFormat='{0:MMM dd, hh:mm tt}'}" FontSize="12" TextColor="Gray"/>
+                                        <Label Text="{Binding PickupLocation}" FontSize="12" TextColor="Gray" MaxLines="1"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <Label Grid.Column="2" Text="{Binding Status}" FontSize="12" VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Pending">
+                                                <Setter Property="TextColor" Value="#ed8936"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Confirmed">
+                                                <Setter Property="TextColor" Value="#48bb78"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="20">
+                            <Label Text="No upcoming trips" FontSize="14" TextColor="Gray" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+                
+                <!-- Quick Actions -->
+                <Label Text="Quick Actions"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       Margin="0,10,0,5"/>
+                
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12">
+                    <Button Text="Book a Ride"
+                            BackgroundColor="#667eea"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="60"
+                            Clicked="OnBookRideClicked"/>
+                    
+                    <Button Grid.Column="1"
+                            Text="My Children"
+                            BackgroundColor="#48bb78"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="60"
+                            Clicked="OnChildrenClicked"/>
+                    
+                    <Button Grid.Row="1"
+                            Text="Ride History"
+                            BackgroundColor="#4299e1"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="60"
+                            Clicked="OnHistoryClicked"/>
+                </Grid>
+                
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
